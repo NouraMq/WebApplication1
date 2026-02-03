@@ -1,0 +1,117 @@
+﻿@model UserManagmentWebsite.Models.User
+
+@{
+    ViewBag.Title = "تعديل مستخدم";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2>تعديل معلومات المستخدم</h2>
+<hr />
+
+<div class="row">
+    <div class="col-md-8">
+        @using (Html.BeginForm("Edit", "Users", FormMethod.Post, new { @class = "needs-validation" }))
+        {
+            @Html.AntiForgeryToken()
+            @Html.HiddenFor(model => model.Id)
+
+            <div class="card">
+                <div class="card-header bg-warning text-dark">
+                    <h5 class="mb-0">
+                        <i class="fa fa-edit"></i> تعديل البيانات
+                    </h5>
+                </div>
+                <div class="card-body">
+
+                    @Html.ValidationSummary(true, "", new { @class = "alert alert-danger" })
+
+                    <!-- معرف المستخدم (للعرض فقط) -->
+                    <div class="form-group">
+                        <label class="control-label font-weight-bold">رقم المستخدم</label>
+                        <input type="text" class="form-control" value="@Model.Id" readonly disabled />
+                    </div>
+
+                    <!-- الاسم الكامل -->
+                    <div class="form-group">
+                        @Html.LabelFor(model => model.FullName, new { @class = "control-label font-weight-bold" })
+                        <span class="text-danger">*</span>
+                        @Html.TextBoxFor(model => model.FullName, new {
+                        @class = "form-control",
+                                        placeholder = "أدخل الاسم الكامل"
+                                        })
+                    @Html.ValidationMessageFor(model => model.FullName, "", new { @class = "text-danger small" })
+                </div>
+
+                <!-- البريد الإلكتروني -->
+                <div class="form-group">
+                    @Html.LabelFor(model => model.Email, new { @class = "control-label font-weight-bold" })
+                    <span class="text-danger">*</span>
+                    @Html.TextBoxFor(model => model.Email, new {
+                                        @class = "form-control",
+                                        type = "email",
+                                        placeholder = "example@email.com"
+                                        })
+                    @Html.ValidationMessageFor(model => model.Email, "", new { @class = "text-danger small" })
+                </div>
+
+                <!-- رقم الهاتف -->
+                <div class="form-group">
+                    @Html.LabelFor(model => model.Phone, new { @class = "control-label font-weight-bold" })
+                    <span class="text-danger">*</span>
+                    @Html.TextBoxFor(model => model.Phone, new {
+                                        @class = "form-control",
+                                        type = "tel",
+                                        placeholder = "05xxxxxxxx"
+                                        })
+                    @Html.ValidationMessageFor(model => model.Phone, "", new { @class = "text-danger small" })
+                </div>
+
+                <!-- تاريخ الميلاد -->
+                <div class="form-group">
+                    @Html.LabelFor(model => model.DateOfBirth, new { @class = "control-label font-weight-bold" })
+                    <span class="text-danger">*</span>
+                    @Html.TextBoxFor(model => model.DateOfBirth, "{0:yyyy-MM-dd}", new {
+                                        @class = "form-control",
+                                        type = "date",
+                                        max = DateTime.Now.ToString("yyyy-MM-dd")
+                                        })
+                    @Html.ValidationMessageFor(model => model.DateOfBirth, "", new { @class = "text-danger small" })
+                </div>
+
+            </div>
+            <div class="card-footer">
+                <button type="submit" class="btn btn-primary">
+                    <i class="fa fa-save"></i> حفظ التغييرات
+                </button>
+                <a href="@Url.Action("Index")" class="btn btn-secondary">
+                    <i class="fa fa-times"></i> إلغاء
+                </a>
+            </div>
+        </div>
+                }
+    </div>
+
+    <div class="col-md-4">
+        <div class="card border-warning">
+            <div class="card-header bg-warning text-dark">
+                <h6 class="mb-0"><i class="fa fa-exclamation-triangle"></i> تنبيه</h6>
+            </div>
+            <div class="card-body">
+                <p>أنت الآن تقوم بتعديل بيانات المستخدم:</p>
+                <ul class="list-unstyled">
+                    <li><strong>الاسم:</strong> @Model.FullName</li>
+                    <li><strong>البريد:</strong> @Model.Email</li>
+                </ul>
+                <hr>
+                <p class="text-muted small mb-0">
+                    تأكد من صحة البيانات قبل الحفظ
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/Scripts/jquery.validate.min.js"></script>
+    <script src="~/Scripts/jquery.validate.unobtrusive.min.js"></script>
+}

@@ -1,0 +1,108 @@
+﻿@model UserManagmentWebsite.Models.User
+
+@{
+    ViewBag.Title = "إضافة مستخدم جديد";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2>إضافة مستخدم جديد</h2>
+<hr />
+
+<div class="row">
+    <div class="col-md-8">
+        @using (Html.BeginForm("Create", "Users", FormMethod.Post, new { @class = "needs-validation" }))
+        {
+            @Html.AntiForgeryToken()
+
+            <div class="card">
+                <div class="card-header bg-primary text-white">
+                    <h5 class="mb-0">معلومات المستخدم</h5>
+                </div>
+                <div class="card-body">
+
+                    @Html.ValidationSummary(true, "", new { @class = "alert alert-danger" })
+
+                    
+                    <div class="form-group">
+                        @Html.LabelFor(model => model.FullName, new { @class = "control-label font-weight-bold" })
+                        <span class="text-danger">*</span>
+                        @Html.TextBoxFor(model => model.FullName, new {
+                        @class = "form-control",
+                                        placeholder = "أدخل الاسم الكامل",
+                                        autocomplete = "name"
+                                        })
+                    @Html.ValidationMessageFor(model => model.FullName, "", new { @class = "text-danger small" })
+                </div>
+
+                
+                <div class="form-group">
+                    @Html.LabelFor(model => model.Email, new { @class = "control-label font-weight-bold" })
+                    <span class="text-danger">*</span>
+                    @Html.TextBoxFor(model => model.Email, new {
+                                        @class = "form-control",
+                                        type = "email",
+                                        placeholder = "example@email.com",
+                                        autocomplete = "email"
+                                        })
+                    @Html.ValidationMessageFor(model => model.Email, "", new { @class = "text-danger small" })
+                </div>
+
+                
+                <div class="form-group">
+                    @Html.LabelFor(model => model.Phone, new { @class = "control-label font-weight-bold" })
+                    <span class="text-danger">*</span>
+                    @Html.TextBoxFor(model => model.Phone, new {
+                                        @class = "form-control",
+                                        type = "tel",
+                                        placeholder = "05xxxxxxxx",
+                                        autocomplete = "tel"
+                                        })
+                    @Html.ValidationMessageFor(model => model.Phone, "", new { @class = "text-danger small" })
+                </div>
+
+           
+                <div class="form-group">
+                    @Html.LabelFor(model => model.DateOfBirth, new { @class = "control-label font-weight-bold" })
+                    <span class="text-danger">*</span>
+                    @Html.TextBoxFor(model => model.DateOfBirth, "{0:yyyy-MM-dd}", new {
+                                        @class = "form-control",
+                                        type = "date",
+                                        max = DateTime.Now.ToString("yyyy-MM-dd")
+                                        })
+                    @Html.ValidationMessageFor(model => model.DateOfBirth, "", new { @class = "text-danger small" })
+                </div>
+
+            </div>
+            <div class="card-footer">
+                <button type="submit" class="btn btn-success">
+                    <i class="fa fa-save"></i> حفظ
+                </button>
+                <a href="@Url.Action("Index")" class="btn btn-secondary">
+                    <i class="fa fa-times"></i> إلغاء
+                </a>
+            </div>
+        </div>
+                }
+    </div>
+
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-header bg-info text-white">
+                <h6 class="mb-0">إرشادات</h6>
+            </div>
+            <div class="card-body">
+                <ul class="list-unstyled">
+                    <li><i class="fa fa-check text-success"></i> جميع الحقول مطلوبة</li>
+                    <li><i class="fa fa-check text-success"></i> البريد الإلكتروني يجب أن يكون صحيحاً</li>
+                    <li><i class="fa fa-check text-success"></i> أدخل رقم هاتف صحيح</li>
+                    <li><i class="fa fa-check text-success"></i> تاريخ الميلاد يجب أن يكون في الماضي</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/Scripts/jquery.validate.min.js"></script>
+    <script src="~/Scripts/jquery.validate.unobtrusive.min.js"></script>
+}

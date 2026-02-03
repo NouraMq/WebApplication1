@@ -1,0 +1,52 @@
+﻿@* Views/Users/Index.cshtml *@
+@model UserManagmentWebsite.Models.User
+
+@{
+    ViewBag.Title = "User List";
+}
+
+<h2>UserList</h2>
+
+@if (TempData["SuccessMessage"] != null)
+{
+    <div class="alert alert-success">@TempData["SuccessMessage"]</div>
+}
+
+<p>
+    <a href="@Url.Action("Create")" class="btn btn-primary"> Add user</a>
+</p>
+
+@if (Model.Any())
+{
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>Full Name</th>
+                <th>Email</th>
+                <th>Phone no</th>
+                <th>Date of Birth</th>
+                
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var user in Model)
+            {
+                <tr>
+                    <td>@user.FullName</td>
+                    <td>@user.Email</td>
+                    <td>@user.Phone</td>
+                    <td>@user.DateOfBirth.ToString("dd/MM/yyyy")</td>
+                    <td>
+                        <a href="@Url.Action("Edit", new { id = user.Id })" class="btn btn-sm btn-warning">تعديل</a>
+                        <a href="@Url.Action("Delete", new { id = user.Id })" class="btn btn-sm btn-danger">حذف</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+else
+{
+    <p class="alert alert-info">not Found.</p>
+}
+}

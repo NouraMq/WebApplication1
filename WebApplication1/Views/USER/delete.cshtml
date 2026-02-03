@@ -1,0 +1,57 @@
+﻿@model UserManagmentWebsite.Models.User
+
+@{
+    ViewBag.Title = "حذف مستخدم";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2 class="text-danger">
+    <i class="fa fa-trash"></i> حذف مستخدم
+</h2>
+<hr />
+
+<div class="row">
+    <div class="col-md-8">
+        <div class="alert alert-danger" role="alert">
+            <h4 class="alert-heading">
+                <i class="fa fa-exclamation-triangle"></i> تحذير!
+            </h4>
+            <p class="mb-0">هل أنت متأكد من حذف هذا المستخدم؟ هذا الإجراء لا يمكن التراجع عنه!</p>
+        </div>
+
+        <div class="card border-danger">
+            <div class="card-header bg-danger text-white">
+                <h5 class="mb-0">معلومات المستخدم المراد حذفه</h5>
+            </div>
+            <div class="card-body">
+                <dl class="row">
+                    <dt class="col-sm-4">رقم المستخدم:</dt>
+                    <dd class="col-sm-8">@Model.Id</dd>
+
+                    <dt class="col-sm-4">الاسم الكامل:</dt>
+                    <dd class="col-sm-8">@Model.FullName</dd>
+
+                    <dt class="col-sm-4">البريد الإلكتروني:</dt>
+                    <dd class="col-sm-8">@Model.Email</dd>
+
+                    <dt class="col-sm-4">رقم الهاتف:</dt>
+                    <dd class="col-sm-8">@Model.Phone</dd>
+
+                    <dt class="col-sm-4">تاريخ الميلاد:</dt>
+                    <dd class="col-sm-8">@Model.DateOfBirth.ToString("dd/MM/yyyy")</dd>
+                </dl>
+            </div>
+            <div class="card-footer">
+                @using (Html.BeginForm("Delete", "Users", FormMethod.Post))
+                {
+                    @Html.AntiForgeryToken()
+                    @Html.Hidden("id", Model.Id)
+
+                    <button type="submit" class="btn btn-danger" onclick="return confirm('هل أنت متأكد تماماً من الحذف؟');">
+                        <i class="fa fa-trash"></i> تأكيد الحذف
+                    </button>
+                    <a href="@Url.Action("Index")" class="btn btn-secondary">
+                        <i class="fa fa-arrow-left"></i> إلغاء والعودة للقائمة
+                    </a>
+                }
+           
